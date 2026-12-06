@@ -80,7 +80,7 @@ flat file / IND.csv / USA.csv / AUS.xlsx          JSON redemptions (jsonl)
 | Design doc marks **Member Name** (not Member ID) as the key | brief | Not unique, so `member_id` is the business key; duplicate (name, DOB) pairs reported as a warning |
 | Same `txn_id` under two members; non-positive miles; unknown status | synthetic JSON | `R11` / `R08` / `R09` quarantined |
 
-## Assumptions (please confirm with the business)
+## Assumptions
 
 1. Flat-file `DOB` is `DDMMYYYY` (sample `03051985`); IND uses `m/d/yyyy` (`8/13/1982` can only be month-first).
 2. `Age` and `Stale_Member` are computed **as of the feed date** (deterministic on replay). Because they age,
@@ -92,7 +92,3 @@ flat file / IND.csv / USA.csv / AUS.xlsx          JSON redemptions (jsonl)
 7. `data/sample/members_2024011[45].txt` and `redemptions_20240115.jsonl` are synthetic, built from the brief's
    examples plus deliberate faults and one country move (Ravi IND → CAN).
 
-## Demo script (for the live interview)
-1. `python -m pytest -q` → 50 green. 2. `python -m skypoints demo` → walk through: per-country tables,
-Ravi now only in Canada, AUS row rejected with its reason, warnings by code, joined redemptions, checks all PASS.
-3. Edit a sample line to break a rule (e.g. blank a name) and re-run to show it land in `reject_member`.
