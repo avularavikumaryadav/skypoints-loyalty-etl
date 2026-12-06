@@ -1,0 +1,13 @@
+[project]
+name = "skypoints-etl"
+version = "0.1.0"
+description = "SkyPoints member/redemption ETL: country split, derived columns, validations"
+requires-python = ">=3.10"
+dependencies = ["openpyxl"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
